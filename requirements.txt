@@ -1,0 +1,12 @@
+rasterio
+geopandas
+pysheds
+scipy
+matplotlib
+numpy<2.0
+seaborn
+fastapi
+uvicorn
+python-multipart
+aiofiles
+gunicorn

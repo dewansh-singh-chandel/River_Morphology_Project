@@ -1,0 +1,17 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Local runtime directories
+plots/
+reports/
+uploads/
+
+# Node / JS
+node_modules/
+dist/
+.env
+
+# System files
+.DS_Store
