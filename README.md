@@ -12,22 +12,25 @@ This tool automates the process of watershed characterization. By analyzing the 
 
 ## ✨ Key Features
 
+- **Web Application Dashboard:** An interactive React-based frontend dashboard for selecting coordinates and viewing analysis results.
+- **Automated API Backend:** A FastAPI backend handling complex geospatial processing and generating standardized JSON responses.
 - **DEM Pre-processing:** Automated sink filling and flat resolution using `pysheds`.
 - **Hydraulic Analysis:** D8 flow direction and accumulation calculation.
 - **Stream Network Extraction:** Automatic generation of drainage paths and Strahler stream ordering.
 - **Morphometric Analysis:** Calculation of $R_b$ (Bifurcation), $R_l$ (Length), and $R_a$ (Area) ratios.
 - **GIUH Simulation:** Synthetic hydrograph generation based on Rodriguez-Iturbe formulation.
-- **Professional Visualization:** Modern plots for networks, accumulation, and hydrographs using `Seaborn`.
+- **3D Visualization:** In-browser 3D terrain viewer to provide immersive context for the drainage network.
 
 ## 📂 Project Structure
 
-- `main.py`: The entry point that orchestrates the entire analysis.
+- `api.py`: The FastAPI application acting as the main backend server.
+- `main.py`: The core CLI script and integration point for the geomorphological pipeline.
 - `dem_processor.py`: Core logic for DEM handling and stream extraction.
 - `morphometrics.py`: Mathematical implementation of Horton's Laws and basin metrics.
 - `giuh_model.py`: Hydrologic simulation using geomorphological parameters.
-- `visualization.py`: Generates high-resolution PNG reports.
+- `visualization.py`: Generates high-resolution PNG reports and JSON data for the frontend.
 - `download_real_dem.py`: Utility to fetch real elevation data for specific coordinates.
-- `frontend/`: (In Progress) A React-based web dashboard for interactive analysis.
+- `frontend/`: The Vite/React based web dashboard for interactive analysis and 3D visualization.
 
 ## 🛠️ Installation
 
@@ -37,19 +40,35 @@ This tool automates the process of watershed characterization. By analyzing the 
    cd project
    ```
 
-2. **Set up a Virtual Environment:**
+2. **Set up the Backend (Python):**
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
+   pip install -r requirements.txt
    ```
 
-3. **Install Dependencies:**
+3. **Set up the Frontend (Node.js):**
    ```bash
-   pip install -r requirements.txt
+   cd frontend
+   npm install
    ```
 
 ## 📈 Usage
 
+### Running the Web Application
+1. **Start the API Server:**
+   ```bash
+   uvicorn api:app --reload
+   ```
+2. **Start the Frontend Development Server:**
+   In a new terminal window:
+   ```bash
+   cd frontend
+   npm run dev
+   ```
+3. Open your browser to the local URL provided by Vite (usually `http://localhost:5173`) to use the interactive dashboard.
+
+### Running via CLI
 1. Place your DEM file (e.g., `shasta_dem.tif`) in the root directory.
 2. Configure `main.py` with your filename and desired accumulation threshold.
 3. Run the analysis:

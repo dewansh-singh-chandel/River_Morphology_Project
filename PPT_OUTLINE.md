@@ -5,10 +5,11 @@
 - **Subtitle:** Bridging Geomorphology and Hydrology through DEM Analysis
 - **Presenter Name:** [Your Name]
 
-## Slide 2: The Problem
-- **Challenges in Hydrology:** Lack of gauging stations in many regions (ungauged basins).
-- **Need for Prediction:** How do we predict floods or runoff without historical data?
-- **Solution:** Use the physical structure of the landscape (Topography) to predict water movement.
+## Slide 2: The Problem & Why It Matters
+- **The Data Gap (Ungauged Basins):** Vast majority of watersheds globally lack streamflow sensors (gauges), making traditional modeling impossible.
+- **Climate Change Impact:** Erratic rainfall and extreme weather events require rapid flood risk assessments for any given topography.
+- **Resource Management:** Crucial for planning agriculture, reservoirs, and sustainable urban drainage.
+- **The Solution:** A model that relies *only* on globally accessible Digital Elevation Models (Topography) to predict hydrological behavior.
 
 ## Slide 3: Project Objectives
 - **Automated Pipeline:** Create a "raw data in -> report out" system.
@@ -24,13 +25,13 @@
     3. Accumulate Flow (finding where water converges).
     4. Extract Stream Network based on area thresholds.
 
-## Slide 5: Methodology - Phase 2: Morphometrics
-- **Strahler Stream Ordering:** Classifying streams by hierarchy.
-- **Horton’s Laws:**
-    - **Bifurcation Ratio ($R_b$):** Branching complexity.
-    - **Length Ratio ($R_l$):** Stream segment lengths.
-    - **Area Ratio ($R_a$):** Catchment growth.
-- **Basin Indicators:** Drainage density and stream frequency.
+## Slide 5: Methodology - Phase 2: Morphometrics & Theory
+- **Strahler Stream Ordering:** Classifying streams by hierarchy to understand network scale.
+- **Horton’s Laws & Their Impact:**
+    - **Bifurcation Ratio ($R_b$):** Measures branching. High $R_b$ = elongated basin (delayed peak flow). Low $R_b$ = circular basin (faster runoff, higher flash flood risk).
+    - **Length Ratio ($R_l$):** Affects travel time. Higher ratio means water travels further, delaying time to peak ($t_p$).
+    - **Area Ratio ($R_a$):** Catchment growth. Relates to the volume of contributing runoff to higher-order streams.
+- **Drainage Density:** Higher density usually means impermeable soil, leading to faster surface runoff and steeper hydrographs.
 
 ## Slide 6: Methodology - Phase 3: GIUH Model
 - **Concept:** Rodriguez-Iturbe formulation (1979).
@@ -42,10 +43,11 @@
 - **Flow Accumulation:** Heatmap showing moisture concentration.
 - **Hydrograph Plot:** The final predicted runoff curve.
 
-## Slide 8: Future Work - Interactive Dashboard
-- **Web Integration:** Moving from CLI to a React/FastAPI web app.
-- **3D Visualization:** 3D mesh rendering of the terrain.
-- **Global Data:** Integration with open APIs for global DEM fetching.
+## Slide 8: Interactive Web Architecture (Deployment)
+- **Modern Tech Stack:** Transitioned from a simple CLI script to a robust full-stack solution.
+- **FastAPI Backend:** Automated REST endpoints that handle complex geospatial processing and object sanitization algorithmically.
+- **React Drop-Pin Dashboard:** An intuitive frontend allowing users to explore real-time morphometric plots and GIUH results anywhere on a map.
+- **3D Visualization:** In-browser Three.js integration adding immersive spatial context to drainage patterns.
 
 ## Slide 9: Conclusion
 - **Efficiency:** Drastically reduces the time for watershed characterization.
